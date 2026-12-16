@@ -165,7 +165,7 @@ main,
   box-shadow: none;
   background: transparent;
   overflow: visible;
-  max-width: 920px;
+  max-width: none;
   width: 100%;
 }
 

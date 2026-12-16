@@ -17,12 +17,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.agentic.css?v=20260316h" />
+  <link rel="stylesheet" href="styles.agentic.noborder.css?v=1" />
   <style>
     /* critical: evita flash do CSS antigo em cache */
     html, body {
       background: #03050a !important;
       color: #e8f4ff !important;
+    }
+    /* força: sem moldura na capa (quebra cache de CSS antigo) */
+    figure.hero-banner,
+    .hero-banner {
+      border: 0 !important;
+      outline: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      filter: none !important;
+      -webkit-box-shadow: none !important;
+    }
+    figure.hero-banner img,
+    .hero-banner img {
+      border: 0 !important;
+      outline: 0 !important;
+      box-shadow: none !important;
+      filter: none !important;
     }
   </style>
 </head>
@@ -52,8 +69,8 @@
         <span class="pill">v2026.AGENTIC</span>
       </div>
 
-      <figure class="hero-banner reveal">
-        <img src="assets/hero-transformo-robot.png?v=1" alt="Transformo tecnologia em soluções que geram valor — James Jano" width="1584" height="396" />
+      <figure class="hero-banner reveal" style="border:0;outline:0;box-shadow:none;background:transparent">
+        <img src="assets/hero-transformo-robot.png?v=2" alt="Transformo tecnologia em soluções que geram valor — James Jano" width="1584" height="396" style="border:0;outline:0;box-shadow:none" />
       </figure>
 
       <p class="eyebrow">

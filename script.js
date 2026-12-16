@@ -42,7 +42,7 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     for (let i = 0; i < 18; i++) {
       const x = ((Math.sin(t + i) * 0.5 + 0.5) * w + i * 37) % w;
       const y = ((Math.cos(t * 0.8 + i * 0.7) * 0.5 + 0.5) * h) % h;
-      ctx.fillStyle = i % 5 === 0 ? "rgba(255, 45, 149, 0.55)" : "rgba(0, 229, 255, 0.45)";
+      ctx.fillStyle = i % 5 === 0 ? "rgba(103, 232, 249, 0.7)" : "rgba(0, 229, 255, 0.45)";
       ctx.beginPath();
       ctx.arc(x, y, i % 4 === 0 ? 2.2 : 1.3, 0, Math.PI * 2);
       ctx.fill();

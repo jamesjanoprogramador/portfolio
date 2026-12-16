@@ -158,6 +158,20 @@ main,
   margin-bottom: 1.25rem;
 }
 
+.hero-banner {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0, 229, 255, 0.12);
+  max-width: 920px;
+}
+
+.hero-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .pill {
   font-family: var(--font-mono);
   font-size: 0.68rem;

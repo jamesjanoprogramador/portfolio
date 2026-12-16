@@ -3,192 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="James Jano — Tech Leader / Senior Software Engineer. Backend Java, Kafka, microsserviços e IA generativa com agentes." />
-  <title>James Jano · Tech Leader / Senior Engineer</title>
+  <meta name="description" content="James Jano — Tech Leader. Backend crítico · Agentes de IA · Sistemas de missão crítica." />
+  <title>James Jano · Agent / Tech Leader</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
 
   <header class="top">
-    <a class="logo" href="#top">James Jano</a>
+    <a class="logo" href="#top">
+      <span class="logo-mark">JJ</span>
+      <span class="logo-text">JAMES.JANO<span class="blink">_</span></span>
+    </a>
     <nav class="nav">
-      <a href="#experiencia">Experiência</a>
-      <a href="#cases">Cases</a>
-      <a href="#agents-kit">Agents Kit</a>
-      <a href="#contato">Contato</a>
+      <a href="#experiencia"><span>01</span>xp</a>
+      <a href="#cases"><span>02</span>cases</a>
+      <a href="#agents-kit"><span>03</span>agents</a>
+      <a href="#contato"><span>04</span>uplink</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
-      <p class="eyebrow reveal">Tech Leader · Senior Software Engineer</p>
-      <h1 class="brand reveal">James Jano</h1>
-      <p class="lede reveal">
-        Backend Java em sistemas de missão crítica — seguros, financeiro, saúde e governo —
-        com microsserviços, Kafka e <em>IA generativa aplicada ao fluxo de engenharia</em>.
-      </p>
-      <div class="cta reveal">
-        <a class="btn primary" href="https://www.linkedin.com/in/james-jano-a34a11111/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn ghost" href="https://github.com/wallysonjano03" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn ghost" href="mailto:wallyson.jano@gmail.com">E-mail</a>
+      <div class="hero-meta">
+        <span class="pill live"><i></i> SYSTEM ONLINE</span>
+        <span class="pill">NODE · FORTALEZA</span>
+        <span class="pill">v2026.AGENTIC</span>
       </div>
-      <ul class="proof reveal">
-        <li><strong>13+</strong> anos</li>
-        <li><strong>−40%</strong> latência</li>
-        <li><strong>~25%</strong> menos retrabalho</li>
-        <li><strong>Agents Kit</strong> criado</li>
-      </ul>
+
+      <p class="eyebrow">
+        <span class="typed" id="typed-role"></span><span class="cursor">▌</span>
+      </p>
+
+      <h1 class="brand" data-text="JAMES JANO">
+        <span class="brand-glitch">JAMES JANO</span>
+      </h1>
+
+      <p class="lede">
+        Orquestro backends Java de missão crítica e <strong>agentes de IA</strong> no ciclo real de engenharia —
+        do card ao merge, com governança humana.
+      </p>
+
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/james-jano-a34a11111/" target="_blank" rel="noopener">
+          <span>// linkedin</span>
+        </a>
+        <a class="btn ghost" href="https://github.com/wallysonjano03" target="_blank" rel="noopener">
+          <span>// github</span>
+        </a>
+        <a class="btn ghost" href="mailto:wallyson.jano@gmail.com">
+          <span>// email</span>
+        </a>
+      </div>
+
+      <div class="hud">
+        <div class="hud-cell reveal">
+          <span class="hud-label">UPTIME</span>
+          <span class="hud-value" data-count="13">0</span>
+          <span class="hud-unit">YRS+</span>
+        </div>
+        <div class="hud-cell reveal">
+          <span class="hud-label">LATENCY</span>
+          <span class="hud-value">−40%</span>
+          <span class="hud-unit">OPTIMIZED</span>
+        </div>
+        <div class="hud-cell reveal">
+          <span class="hud-label">REWORK</span>
+          <span class="hud-value">−25%</span>
+          <span class="hud-unit">INTEGRATIONS</span>
+        </div>
+        <div class="hud-cell reveal">
+          <span class="hud-label">AGENT</span>
+          <span class="hud-value">KIT</span>
+          <span class="hud-unit">SHIPPED</span>
+        </div>
+      </div>
     </section>
 
     <section id="experiencia" class="section">
-      <h2 class="section-title reveal">Experiência</h2>
-      <p class="section-sub reveal">Alocações enterprise com entrega contínua e liderança técnica.</p>
+      <div class="section-head reveal">
+        <span class="sec-id">01 // EXPERIENCE</span>
+        <h2>Mission timeline</h2>
+      </div>
 
-      <article class="exp reveal">
-        <div class="exp-meta">
-          <h3>Insi</h3>
-          <span>2022 – 2026</span>
-        </div>
-        <p class="role">Tech Leader / Desenvolvedor Sênior Full Stack</p>
-        <p>Clientes: <strong>Porto Seguro</strong> · <strong>Grupo Michelin</strong></p>
-        <ul>
-          <li>APIs Java/Spring Boot, Keycloak/OAuth2, Kafka/RabbitMQ, Angular; CI/CD Jenkins</li>
-          <li>Referência técnica em performance, segurança e integrações críticas</li>
-          <li>Criação e condução do Agents Kit para o ciclo Jira → merge</li>
-          <li>Michelin: rastreamento com Java/Spring, Redis, OpenShift e mensageria</li>
-        </ul>
-      </article>
+      <div class="timeline">
+        <article class="node reveal">
+          <div class="node-rail"><span></span></div>
+          <div class="node-body glass">
+            <div class="node-top">
+              <h3>INSI</h3>
+              <time>2022 — 2026</time>
+            </div>
+            <p class="role">Tech Leader / Senior Full Stack · Porto Seguro · Michelin</p>
+            <div class="tags">
+              <span>Java</span><span>Spring</span><span>Kafka</span><span>Keycloak</span><span>Angular</span><span>Agents Kit</span>
+            </div>
+            <ul>
+              <li>APIs críticas, OAuth2 e event-driven em produção</li>
+              <li>Liderança técnica + criação do Agents Kit (Jira → MR)</li>
+              <li>Rastreamento Michelin: OpenShift · Redis · mensageria</li>
+            </ul>
+          </div>
+        </article>
 
-      <article class="exp reveal">
-        <div class="exp-meta">
-          <h3>Capgemini</h3>
-          <span>2021 – 2022</span>
-        </div>
-        <p class="role">Consultor de Soluções IV → V</p>
-        <ul>
-          <li>Semad-MG: Java/Spring + Angular, Oracle, OAuth2, GeoServer</li>
-          <li>Promoção a nível V no projeto de seguros</li>
-        </ul>
-      </article>
+        <article class="node reveal">
+          <div class="node-rail"><span></span></div>
+          <div class="node-body glass">
+            <div class="node-top">
+              <h3>CAPGEMINI</h3>
+              <time>2021 — 2022</time>
+            </div>
+            <p class="role">Consultor IV → V · Semad-MG · Seguros</p>
+            <div class="tags">
+              <span>Java</span><span>Angular</span><span>Oracle</span><span>OAuth2</span>
+            </div>
+          </div>
+        </article>
 
-      <article class="exp reveal">
-        <div class="exp-meta">
-          <h3>Fóton · ISSEC · IVIA · SESA</h3>
-          <span>2015 – 2021</span>
-        </div>
-        <p class="role">Desenvolvimento em ambientes de alta criticidade</p>
-        <ul>
-          <li>Caixa (via Fóton): sistemas bancários Java EE/Spring</li>
-          <li>ISSEC/SEPLAG: Node/Vue, saúde do servidor e conciliação contábil</li>
-          <li>Hapvida (IVIA): legado Oracle Forms + inovação Spring/Ionic</li>
-          <li>SESA: 5 módulos de gestão de saúde pública</li>
-        </ul>
-      </article>
+        <article class="node reveal">
+          <div class="node-rail"><span></span></div>
+          <div class="node-body glass">
+            <div class="node-top">
+              <h3>CRITICAL SYSTEMS</h3>
+              <time>2015 — 2021</time>
+            </div>
+            <p class="role">Fóton/Caixa · ISSEC · Hapvida · SESA</p>
+            <div class="tags">
+              <span>Java EE</span><span>Spring</span><span>Node</span><span>Vue</span><span>Oracle Forms</span>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="cases" class="section">
-      <h2 class="section-title reveal">Cases & código</h2>
-      <p class="section-sub reveal">Projetos públicos e experiências que sustentam o posicionamento.</p>
+      <div class="section-head reveal">
+        <span class="sec-id">02 // CASES</span>
+        <h2>Deployed signals</h2>
+      </div>
 
-      <div class="case-list">
-        <a class="case-link reveal" href="https://github.com/wallysonjano03/gubee-stock-reconciliation" target="_blank" rel="noopener">
-          <span class="case-kicker">Java · Spring · Eventos</span>
-          <span class="case-name">gubee-stock-reconciliation</span>
-          <span class="case-desc">Reconciliação de estoque com idempotência, auditoria e API de saldo.</span>
+      <div class="signal-grid">
+        <a class="signal glass reveal" href="https://github.com/wallysonjano03/gubee-stock-reconciliation" target="_blank" rel="noopener">
+          <span class="sig-id">SIG.01</span>
+          <h3>stock-reconciliation</h3>
+          <p>Event-driven · idempotência · auditoria</p>
+          <div class="tags"><span>Java</span><span>Spring</span><span>Events</span></div>
         </a>
-        <a class="case-link reveal" href="https://github.com/wallysonjano03/Spring-Boot-SQS-Localstack" target="_blank" rel="noopener">
-          <span class="case-kicker">Spring · AWS · LocalStack</span>
-          <span class="case-name">Spring-Boot-SQS-Localstack</span>
-          <span class="case-desc">Integração de filas SQS com ambiente local reproduzível.</span>
+        <a class="signal glass reveal" href="https://github.com/wallysonjano03/Spring-Boot-SQS-Localstack" target="_blank" rel="noopener">
+          <span class="sig-id">SIG.02</span>
+          <h3>sqs-localstack</h3>
+          <p>Filas AWS locais com LocalStack</p>
+          <div class="tags"><span>SQS</span><span>AWS</span><span>Docker</span></div>
         </a>
-        <a class="case-link reveal" href="https://github.com/wallysonjano03/voting-challenge" target="_blank" rel="noopener">
-          <span class="case-kicker">Java · Challenge</span>
-          <span class="case-name">voting-challenge</span>
-          <span class="case-desc">API de votação — modelagem, regras e entrega enxuta.</span>
+        <a class="signal glass reveal" href="https://github.com/wallysonjano03/voting-challenge" target="_blank" rel="noopener">
+          <span class="sig-id">SIG.03</span>
+          <h3>voting-challenge</h3>
+          <p>API de votação · regras · entrega enxuta</p>
+          <div class="tags"><span>Java</span><span>API</span></div>
         </a>
-        <a class="case-link reveal" href="cases/agents-kit.html">
-          <span class="case-kicker">IA · Agentes · SDLC</span>
-          <span class="case-name">Agents Kit (case)</span>
-          <span class="case-desc">Versão pública sanitizada do kit de agentes do ciclo de entrega.</span>
+        <a class="signal glass reveal featured" href="cases/agents-kit.html">
+          <span class="sig-id">SIG.04 · CORE</span>
+          <h3>agents-kit</h3>
+          <p>Agentes especializados no SDLC com merge humano</p>
+          <div class="tags"><span>AI Agents</span><span>RAG</span><span>Copilot</span></div>
         </a>
       </div>
     </section>
 
     <section id="agents-kit" class="section agents">
-      <h2 class="section-title reveal">Agents Kit</h2>
-      <p class="section-sub reveal">Case sanitizado — sem código interno nem IP de cliente.</p>
-
-      <div class="agents-grid reveal">
-        <div>
-          <h3>O problema</h3>
-          <p>
-            Handoffs longos entre descoberta, card, plano, código, teste e review.
-            IA usada de forma ad hoc gera risco e retrabalho em domínio complexo.
-          </p>
-        </div>
-        <div>
-          <h3>A abordagem</h3>
-          <p>
-            Agentes especializados por etapa, com limites claros e confirmação humana
-            antes de alterar card, plano ou MR. O merge permanece humano.
-          </p>
-        </div>
+      <div class="section-head reveal">
+        <span class="sec-id">03 // AGENTS</span>
+        <h2>Agent pipeline</h2>
       </div>
 
-      <ol class="flow reveal">
-        <li>Discovery</li>
-        <li>Product-Owner</li>
-        <li>Refinador</li>
-        <li>Arquiteto</li>
-        <li>Dev</li>
-        <li>QA-Testes</li>
-        <li>Revisor-MR</li>
-        <li>Merge humano</li>
-      </ol>
+      <div class="terminal glass reveal">
+        <div class="term-bar">
+          <span></span><span></span><span></span>
+          <em>agents-kit · pipeline.sys</em>
+        </div>
+        <pre id="term-log" class="term-body"></pre>
+      </div>
+
+      <div class="agent-flow reveal">
+        <div class="agent-chip">Discovery</div>
+        <span class="flow-arrow">⟶</span>
+        <div class="agent-chip">PO</div>
+        <span class="flow-arrow">⟶</span>
+        <div class="agent-chip">Refino</div>
+        <span class="flow-arrow">⟶</span>
+        <div class="agent-chip">Arquiteto</div>
+        <span class="flow-arrow">⟶</span>
+        <div class="agent-chip">Dev</div>
+        <span class="flow-arrow">⟶</span>
+        <div class="agent-chip">QA</div>
+        <span class="flow-arrow">⟶</span>
+        <div class="agent-chip">Review</div>
+        <span class="flow-arrow">⟶</span>
+        <div class="agent-chip human">Merge humano</div>
+      </div>
 
       <p class="agents-note reveal">
-        Detalhes públicos em
-        <a href="cases/agents-kit.html">case Agents Kit</a>.
+        Case sanitizado (sem IP interno) →
+        <a href="cases/agents-kit.html">abrir arquivo</a>
       </p>
     </section>
 
     <section id="skills" class="section">
-      <h2 class="section-title reveal">Stack</h2>
-      <p class="section-sub reveal">Ferramentas com as quais entrego em produção.</p>
-      <ul class="skills reveal">
-        <li>Java 8–21</li>
-        <li>Spring Boot</li>
-        <li>Kafka / RabbitMQ</li>
-        <li>Keycloak / OAuth2</li>
-        <li>Oracle / PostgreSQL</li>
-        <li>Angular / TypeScript</li>
-        <li>Docker / K8s / OpenShift</li>
-        <li>AWS / Jenkins / GitLab CI</li>
-        <li>LLMs · Agentes · RAG</li>
-        <li>JUnit / Mockito / OpenAPI</li>
-      </ul>
+      <div class="section-head reveal">
+        <span class="sec-id">04 // STACK</span>
+        <h2>Capability matrix</h2>
+      </div>
+      <div class="matrix reveal">
+        <span>Java 8–21</span><span>Spring Boot</span><span>Kafka</span><span>RabbitMQ</span>
+        <span>Keycloak</span><span>OAuth2</span><span>Oracle</span><span>PostgreSQL</span>
+        <span>Angular</span><span>TypeScript</span><span>Docker</span><span>Kubernetes</span>
+        <span>OpenShift</span><span>AWS</span><span>Jenkins</span><span>GitLab CI</span>
+        <span>LLMs</span><span>Agents</span><span>RAG</span><span>Copilot</span>
+      </div>
     </section>
 
     <section id="contato" class="section contact">
-      <h2 class="section-title reveal">Vamos conversar</h2>
-      <p class="section-sub reveal">
-        Aberto a papos sobre Tech Lead, backend de escala e IA no SDLC.
-      </p>
+      <div class="section-head reveal">
+        <span class="sec-id">05 // UPLINK</span>
+        <h2>Establish link</h2>
+      </div>
+      <p class="section-sub reveal">Tech Lead · backend de escala · IA no SDLC</p>
       <div class="cta reveal">
-        <a class="btn primary" href="mailto:wallyson.jano@gmail.com">wallyson.jano@gmail.com</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/james-jano-a34a11111/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn ghost" href="https://github.com/wallysonjano03" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn primary" href="mailto:wallyson.jano@gmail.com"><span>wallyson.jano@gmail.com</span></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/james-jano-a34a11111/" target="_blank" rel="noopener"><span>linkedin</span></a>
+        <a class="btn ghost" href="https://github.com/wallysonjano03" target="_blank" rel="noopener"><span>github</span></a>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <span>© <span id="year"></span> James Jano</span>
-    <span>Fortaleza, CE · PT / EN</span>
+    <span>© <span id="year"></span> JAMES.JANO // AGENTIC</span>
+    <span class="foot-pulse"><i></i> signal active</span>
   </footer>
 
   <script src="script.js"></script>

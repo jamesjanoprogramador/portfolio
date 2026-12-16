@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case Agents Kit · James Jano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .case-page { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .case-page h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3rem); font-weight: 400; margin: 0.5rem 0 1rem; }
+    .case-page h2 { font-family: var(--font-display); font-weight: 400; margin-top: 2rem; }
+    .case-page p, .case-page li { color: var(--muted); }
+    .case-page a { color: var(--accent); }
+    .case-page table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 1rem 0; }
+    .case-page th, .case-page td { border-bottom: 1px solid var(--line); padding: 0.6rem 0.4rem; text-align: left; vertical-align: top; }
+    .case-page th { color: var(--ink); }
+    .case-page pre { background: rgba(255,255,255,0.04); padding: 1rem; border-radius: 8px; overflow-x: auto; color: var(--ink); font-size: 0.85rem; }
+    .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+    .back:hover { color: var(--accent); }
+    .note { font-size: 0.85rem; border-left: 2px solid var(--accent); padding-left: 0.85rem; margin: 1rem 0 2rem; }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <article class="case-page">
+    <a class="back" href="../index.html#agents-kit">← Portfólio</a>
+    <p class="eyebrow" style="margin-top:1.5rem">Case sanitizado</p>
+    <h1>Agents Kit</h1>
+    <p class="note">Versão pública. Não inclui código, prompts internos, glossário proprietário nem artefatos confidenciais do cliente.</p>
+
+    <h2>Contexto</h2>
+    <p>Times de engenharia em domínio regulado e de alta complexidade sofrem com handoffs longos entre descoberta, escrita de card, plano técnico, implementação, testes e revisão de MR. O conhecimento de negócio fica fragmentado; o uso de IA generativa, sem papéis e governança, gera retrabalho e risco.</p>
+
+    <h2>Problema</h2>
+    <ul>
+      <li>Cards incompletos ou ambíguos antes do desenvolvimento</li>
+      <li>Planos técnicos inconsistentes entre repositórios</li>
+      <li>IA usada de forma ad hoc, sem especialização por etapa</li>
+      <li>Merge sem trilha clara de aceite × implementação × revisão</li>
+    </ul>
+
+    <h2>Solução</h2>
+    <p>Kit piloto de agentes especializados instalável no fluxo de desenvolvimento assistido por IA, cobrindo o ciclo:</p>
+    <pre>Discovery → Product-Owner → Refinador → Arquiteto → Dev → QA-Testes → Revisor-MR → merge humano</pre>
+
+    <table>
+      <thead>
+        <tr><th>Agente</th><th>Função</th><th>Pode alterar</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Especialista de domínio</td><td>Explica regras e liga ao código</td><td>Nada (leitura)</td></tr>
+        <tr><td>Product-Owner</td><td>Ideia / docs → história</td><td>Card, com confirmação</td></tr>
+        <tr><td>Refinador</td><td>Card → critérios e bordas</td><td>Card, com confirmação</td></tr>
+        <tr><td>Arquiteto</td><td>Plano técnico multi-repo</td><td>Nada (plano)</td></tr>
+        <tr><td>QA-Testes</td><td>Critérios → testes</td><td>Arquivos de teste</td></tr>
+        <tr><td>Revisor-MR</td><td>Diff × card × checklist</td><td>Comentário no MR</td></tr>
+      </tbody>
+    </table>
+
+    <p>Princípios: quem planeja não implementa; quem revisa não corrige; handoffs explícitos; <strong style="color:var(--ink)">merge permanece humano</strong>; grafo de conhecimento apoia contexto sem substituir o time.</p>
+
+    <h2>Resultado</h2>
+    <ul>
+      <li>Fluxo padronizado da ideia ao MR com papéis claros</li>
+      <li>Menos ambiguidade em cards e planos antes do código</li>
+      <li>IA com limites — sem “agent faz tudo”</li>
+      <li>Base para evoluir especialização por etapa e conhecimento de domínio</li>
+    </ul>
+
+    <p style="margin-top:2.5rem"><a href="../index.html">Voltar ao portfólio</a> · <a href="https://www.linkedin.com/in/james-jano-a34a11111/">LinkedIn</a></p>
+  </article>
+</body>
+</html>

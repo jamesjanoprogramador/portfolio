@@ -17,24 +17,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.agentic.noborder.css?v=3" />
+  <link rel="stylesheet" href="styles.agentic.glow.css?v=1" />
   <style>
     /* critical: evita flash do CSS antigo em cache */
     html, body {
       background: #03050a !important;
       color: #e8f4ff !important;
     }
-    /* capa: tamanho original + glow, sem borda dura */
+    /* capa: 920px + luz ao redor (overflow visible p/ nao cortar o glow) */
     figure.hero-banner,
     .hero-banner {
       border: 0 !important;
       outline: 0 !important;
+      overflow: visible !important;
       max-width: 920px !important;
       width: 100% !important;
       background: transparent !important;
       box-shadow:
-        0 0 28px rgba(0, 229, 255, 0.28),
-        0 0 56px rgba(0, 229, 255, 0.12),
+        0 0 32px rgba(0, 229, 255, 0.35),
+        0 0 72px rgba(0, 229, 255, 0.18),
         0 12px 40px rgba(0, 0, 0, 0.45) !important;
     }
     figure.hero-banner img,
@@ -42,6 +43,9 @@
       border: 0 !important;
       outline: 0 !important;
       box-shadow: none !important;
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
     }
   </style>
 </head>

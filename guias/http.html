@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="9 métodos HTTP: entenda o propósito de cada requisição — James Jano." />
+  <meta property="og:title" content="9 Métodos HTTP · James Jano" />
+  <meta property="og:description" content="Entenda o propósito de cada requisição. Referências: RFC 9110 e RFC 5789." />
+  <meta property="og:image" content="https://jamesjanoprogramador.github.io/portfolio/guias/og-http.png" />
+  <title>9 Métodos HTTP · James Jano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.agentic.glow.css?v=20261222c" />
+  <link rel="stylesheet" href="guia.css?v=1" />
+</head>
+<body>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <main class="guide">
+    <a class="back" href="../index.html">← portfolio</a>
+
+    <section class="g-panel">
+      <div class="g-bar">
+        <span class="g-win r"></span><span class="g-win y"></span><span class="g-win g"></span>
+        <em>http-methods.api</em>
+        <span class="g-status"><i></i>rfc 9110</span>
+      </div>
+
+      <header class="g-head">
+        <p class="g-kicker">// BACKEND &amp; APIS</p>
+        <h1 class="g-title">9 MÉTODOS <span class="g-cyan">HT</span><span class="g-purple">TP</span></h1>
+        <p class="g-lede">Entenda o propósito de cada requisição.</p>
+        <p class="g-hint">› clique em cada método para ver a explicação</p>
+      </header>
+
+      <div class="g-list cols-3">
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">01</span>
+            <span><span class="g-name">GET</span><span class="g-short">Consultar dados</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Obtém a representação de um recurso.</p>
+            <pre class="g-code">CLIENTE → API
+CLIENTE ← dados</pre>
+            <div class="g-chips"><span class="g-chip yes">seguro</span><span class="g-chip yes">idempotente</span></div>
+          </div></div></div>
+        </article>
+
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">02</span>
+            <span><span class="g-name">POST</span><span class="g-short">Enviar para processamento</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Pode criar recursos ou executar ações.</p>
+            <pre class="g-code">CLIENTE → [documento] → API (+)</pre>
+            <div class="g-chips"><span class="g-chip no">não seguro</span><span class="g-chip no">não idempotente</span></div>
+          </div></div></div>
+        </article>
+
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">03</span>
+            <span><span class="g-name">PUT</span><span class="g-short">Criar ou substituir</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Envia a representação completa do recurso.</p>
+            <pre class="g-code">[parcial ✗] → [completo]
+CLIENTE → API</pre>
+            <div class="g-chips"><span class="g-chip no">não seguro</span><span class="g-chip yes">idempotente</span></div>
+          </div></div></div>
+        </article>
+
+        <article class="g-item purp">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">04</span>
+            <span><span class="g-name">PATCH</span><span class="g-short">Alterar parcialmente</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Aplica modificações a um recurso.</p>
+            <pre class="g-code">[campo antigo] → [campo alterado ✎]
+CLIENTE → API</pre>
+            <div class="g-chips"><span class="g-chip no">não seguro</span><span class="g-chip no">não idempotente*</span></div>
+          </div></div></div>
+        </article>
+
+        <article class="g-item purp">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">05</span>
+            <span><span class="g-name">DELETE</span><span class="g-short">Remover um recurso</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Solicita a remoção do recurso indicado.</p>
+            <pre class="g-code">CLIENTE → API → [recurso (−)]</pre>
+            <div class="g-chips"><span class="g-chip no">não seguro</span><span class="g-chip yes">idempotente</span></div>
+          </div></div></div>
+        </article>
+
+        <article class="g-item purp">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">06</span>
+            <span><span class="g-name">HEAD</span><span class="g-short">Consultar sem o corpo</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Retorna status e cabeçalhos, sem conteúdo.</p>
+            <pre class="g-code">CLIENTE → API
+CLIENTE ← [Cabeçalhos]</pre>
+            <div class="g-chips"><span class="g-chip yes">seguro</span><span class="g-chip yes">idempotente</span></div>
+          </div></div></div>
+        </article>
+
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">07</span>
+            <span><span class="g-name">OPTIONS</span><span class="g-short">Consultar possibilidades</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Informa as opções de comunicação do recurso.</p>
+            <pre class="g-code">CLIENTE → API
+CLIENTE ← GET · POST · OPTIONS</pre>
+            <div class="g-chips"><span class="g-chip yes">seguro</span><span class="g-chip yes">idempotente</span></div>
+          </div></div></div>
+        </article>
+
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">08</span>
+            <span><span class="g-name">TRACE</span><span class="g-short">Diagnosticar por eco</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Devolve a requisição recebida.</p>
+            <pre class="g-code">CLIENTE → requisição → API
+CLIENTE ← requisição ←</pre>
+            <div class="g-chips"><span class="g-chip yes">seguro</span><span class="g-chip yes">idempotente</span></div>
+          </div></div></div>
+        </article>
+
+        <article class="g-item purp">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">09</span>
+            <span><span class="g-name">CONNECT</span><span class="g-short">Estabelecer um túnel</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Cria um túnel de comunicação via proxy.</p>
+            <pre class="g-code">CLIENTE → PROXY → DESTINO</pre>
+            <div class="g-chips"><span class="g-chip no">não seguro</span><span class="g-chip no">não idempotente</span></div>
+          </div></div></div>
+        </article>
+      </div>
+
+      <p class="g-foot">
+        <strong>Método HTTP expressa intenção. A implementação deve respeitar essa semântica.</strong><br />
+        * PATCH pode ser idempotente dependendo de como a alteração é definida.<br />
+        Referências: RFC 9110 e RFC 5789.
+      </p>
+    </section>
+
+    <p class="g-links">
+      <a href="../index.html">← portfolio</a> ·
+      <a href="solid.html">princípios SOLID</a> ·
+      <a href="https://www.linkedin.com/in/james-jano-a34a11111/">linkedin</a>
+    </p>
+  </main>
+
+  <script src="../script.agentic.js?v=20261222c"></script>
+  <script src="guia.js?v=1"></script>
+</body>
+</html>

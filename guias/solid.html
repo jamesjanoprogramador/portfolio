@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Princípios SOLID: onde cada um quebra e como resolver em projetos reais — James Jano." />
+  <meta property="og:title" content="Princípios SOLID · James Jano" />
+  <meta property="og:description" content="Onde cada princípio quebra e como resolver em projetos reais (.NET · DDD + Clean Architecture)." />
+  <meta property="og:image" content="https://jamesjanoprogramador.github.io/portfolio/guias/og-solid.png" />
+  <title>Princípios SOLID · James Jano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.agentic.glow.css?v=20261222c" />
+  <link rel="stylesheet" href="guia.css?v=1" />
+</head>
+<body>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <main class="guide">
+    <a class="back" href="../index.html">← portfolio</a>
+
+    <section class="g-panel">
+      <div class="g-bar">
+        <span class="g-win r"></span><span class="g-win y"></span><span class="g-win g"></span>
+        <em>solid.architecture</em>
+        <span class="g-status"><i></i>clean code</span>
+      </div>
+
+      <header class="g-head">
+        <p class="g-kicker">// ARQUITETURA</p>
+        <h1 class="g-title">PRINCÍPIOS <span class="g-cyan">SO</span><span class="g-purple">LID</span></h1>
+        <p class="g-lede">Onde cada um quebra — e como resolver em um projeto real.</p>
+        <p class="g-hint">› clique em cada princípio para ver a explicação</p>
+      </header>
+
+      <div class="g-list">
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">S</span>
+            <span><span class="g-name">Responsabilidade Única</span><span class="g-short">Uma classe, um único motivo para mudar.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p><span class="g-tag-bad">Quebra:</span> <code>ContratoService</code> valida, grava, envia e-mail e audita; mexer em uma parte quebra as outras.</p>
+            <p><span class="g-tag-good">Na prática:</span> um handler por caso de uso (<code>CriarContratoHandler</code>) via Mediator.</p>
+            <pre class="g-code">ContratoService            ✗ →   CriarContratoHandler
+  Validar()                      EnviarAprovacao
+  Salvar()                       AtivarContrato
+  EnviarEmail()
+  Auditar()</pre>
+          </div></div></div>
+        </article>
+
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">O</span>
+            <span><span class="g-name">Aberto / Fechado</span><span class="g-short">Aberto para extensão, fechado para modificação.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p><span class="g-tag-bad">Quebra:</span> <code>if/else</code> por canal — cada canal novo mexe no código que já funciona.</p>
+            <p><span class="g-tag-good">Na prática:</span> Pipeline Behaviors e adapters novos entram sem tocar nos handlers.</p>
+            <pre class="g-code">Pipeline → [ Logging ] → [ Validation ] → [ + novo? ] → Handler
+// sem editar o que já funciona ✓</pre>
+          </div></div></div>
+        </article>
+
+        <article class="g-item purp">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">L</span>
+            <span><span class="g-name">Substituição de Liskov</span><span class="g-short">A subclasse deve funcionar onde a base é esperada.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p><span class="g-tag-bad">Quebra:</span> subtipo que lança <code>NotImplementedException</code> ou muda a regra da base.</p>
+            <p><span class="g-tag-good">Na prática:</span> <code>PessoaFisica</code> e <code>PessoaJuridica</code> substituem <code>Pessoa</code> (herança TPT).</p>
+            <pre class="g-code">        Pessoa
+       ↗      ↖
+PessoaFisica   PessoaJuridica
+
+Pessoa p = new PessoaJuridica(...); // ok</pre>
+          </div></div></div>
+        </article>
+
+        <article class="g-item purp">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">I</span>
+            <span><span class="g-name">Segregação de Interfaces</span><span class="g-short">Ninguém deve depender de métodos que não usa.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p><span class="g-tag-bad">Quebra:</span> uma <code>IRepository</code> única obriga a classe que só lê dados a implementar <code>Adicionar</code> e <code>Excluir</code>.</p>
+            <p><span class="g-tag-good">Na prática:</span> portas pequenas — <code>IUnitOfWork</code>, <code>ICacheService</code>, <code>ITravaDistribuida</code>.</p>
+            <pre class="g-code">IRepository           ✗ →   IUnitOfWork
+  Obter()                   ICacheService
+  Listar()                  ITravaDistribuida
+  Adicionar()
+  Excluir()
+  BulkInsert()</pre>
+          </div></div></div>
+        </article>
+
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">D</span>
+            <span><span class="g-name">Inversão de Dependência</span><span class="g-short">Dependa de abstrações, não de implementações.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p><span class="g-tag-bad">Quebra:</span> o handler cria a <code>SqlConnection</code> com <code>new</code>; não dá para trocar o banco nem testar sem ele.</p>
+            <p><span class="g-tag-good">Na prática:</span> o handler usa portas do Domain; EF Core e Redis vivem na camada Data.</p>
+            <pre class="g-code">✗ Errado                 ✓ Certo
+Handler                  Handler
+   ↓                        ↓
+SqlConnection            IContratoRepository
+                            ↑
+                         Adapter EF (Data)</pre>
+          </div></div></div>
+        </article>
+      </div>
+
+      <p class="g-foot"><strong>.NET · DDD + Clean Architecture</strong></p>
+    </section>
+
+    <p class="g-links">
+      <a href="../index.html">← portfolio</a> ·
+      <a href="http.html">9 métodos HTTP</a> ·
+      <a href="https://www.linkedin.com/in/james-jano-a34a11111/">linkedin</a>
+    </p>
+  </main>
+
+  <script src="../script.agentic.js?v=20261222c"></script>
+  <script src="guia.js?v=1"></script>
+</body>
+</html>

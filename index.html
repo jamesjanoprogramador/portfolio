@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.agentic.glow.css?v=1" />
+  <link rel="stylesheet" href="styles.agentic.glow.css?v=20261222c" />
   <style>
     /* critical: evita flash do CSS antigo em cache */
     html, body {
@@ -76,6 +76,12 @@
       </div>
 
       <div class="agentic-hero-panel reveal" aria-label="Arquitetura de Engenharia de Software e IA com Orquestrador">
+        <div class="ahp-bar">
+          <span class="ahp-win r"></span><span class="ahp-win y"></span><span class="ahp-win g"></span>
+          <em>orquestrador.flow</em>
+          <span class="ahp-status" id="ahp-status"><i></i>executando</span>
+        </div>
+        <div class="ahp-body">
         <div class="ahp-left">
           <h2 class="ahp-title">
             ENGENHARIA DE<br />
@@ -96,53 +102,43 @@
         </div>
 
         <div class="ahp-diagram">
-          <svg class="ahp-lines" viewBox="0 0 440 280" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#a855f7" />
-              </linearGradient>
-            </defs>
-            <!-- Connection paths from center (220,140) to 4 nodes -->
-            <path id="p-po" class="ahp-path" d="M 220 140 L 145 140 L 110 72" stroke="#38bdf8" stroke-width="2" />
-            <path id="p-arq" class="ahp-path" d="M 220 140 L 145 140 L 110 208" stroke="#38bdf8" stroke-width="2" />
-            <path id="p-qa" class="ahp-path" d="M 220 140 L 295 140 L 330 72" stroke="#a855f7" stroke-width="2" />
-            <path id="p-mr" class="ahp-path" d="M 220 140 L 295 140 L 330 208" stroke="#a855f7" stroke-width="2" />
-            <!-- Animated traveling pulses -->
-            <circle r="4" fill="#38bdf8" class="ahp-pulse-dot">
-              <animateMotion dur="2.6s" repeatCount="indefinite" path="M 220 140 L 145 140 L 110 72" />
-            </circle>
-            <circle r="4" fill="#38bdf8" class="ahp-pulse-dot">
-              <animateMotion dur="3.0s" begin="0.6s" repeatCount="indefinite" path="M 220 140 L 145 140 L 110 208" />
-            </circle>
-            <circle r="4" fill="#c084fc" class="ahp-pulse-dot">
-              <animateMotion dur="2.8s" begin="1.2s" repeatCount="indefinite" path="M 220 140 L 295 140 L 330 72" />
-            </circle>
-            <circle r="4" fill="#c084fc" class="ahp-pulse-dot">
-              <animateMotion dur="3.2s" begin="1.8s" repeatCount="indefinite" path="M 220 140 L 295 140 L 330 208" />
-            </circle>
+          <svg class="ahp-lines" viewBox="0 0 480 300" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path class="ahp-path" data-link="po" d="M240 150 H168 L96 66" stroke="#38bdf8" />
+            <path class="ahp-path" data-link="arq" d="M240 150 H168 L96 234" stroke="#38bdf8" />
+            <path class="ahp-path" data-link="qa" d="M240 150 H312 L384 66" stroke="#a855f7" />
+            <path class="ahp-path" data-link="mr" d="M240 150 H312 L384 234" stroke="#a855f7" />
+            <circle r="4" fill="#38bdf8"><animateMotion dur="2.6s" repeatCount="indefinite" path="M240 150 H168 L96 66" /></circle>
+            <circle r="4" fill="#38bdf8"><animateMotion dur="3s" begin="0.6s" repeatCount="indefinite" path="M240 150 H168 L96 234" /></circle>
+            <circle r="4" fill="#c084fc"><animateMotion dur="2.8s" begin="1.2s" repeatCount="indefinite" path="M240 150 H312 L384 66" /></circle>
+            <circle r="4" fill="#c084fc"><animateMotion dur="3.2s" begin="1.8s" repeatCount="indefinite" path="M240 150 H312 L384 234" /></circle>
           </svg>
 
           <button type="button" class="ahp-node ahp-po" data-agent="po">
-            <strong>PO</strong>
-            <span>Agente de Produto</span>
-          </button>
-          <button type="button" class="ahp-node ahp-qa" data-agent="qa">
-            <strong>QA</strong>
-            <span>Agente de Qualidade</span>
-          </button>
-          <button type="button" class="ahp-node ahp-hub" data-agent="hub">
-            <strong>ORQUESTRADOR</strong>
-            <span>Hub Inteligente</span>
+            <b class="ahp-ico">◎</b><strong>PO</strong><span>Produto</span>
           </button>
           <button type="button" class="ahp-node ahp-arq" data-agent="arq">
-            <strong>ARQUITETO</strong>
-            <span>Agente de Arquitetura</span>
+            <b class="ahp-ico">⬡</b><strong>ARQUITETO</strong><span>Arquitetura</span>
+          </button>
+          <button type="button" class="ahp-node ahp-hub" data-agent="hub">
+            <b class="ahp-ico">✦</b><strong>ORQUESTRADOR</strong><span>Hub inteligente</span>
+          </button>
+          <button type="button" class="ahp-node ahp-qa" data-agent="qa">
+            <b class="ahp-ico">✓</b><strong>QA</strong><span>Qualidade</span>
           </button>
           <button type="button" class="ahp-node ahp-mr" data-agent="mr">
-            <strong>MR</strong>
-            <span>Agente de Revisão</span>
+            <b class="ahp-ico">⑂</b><strong>MR</strong><span>Revisão</span>
           </button>
+        </div>
+        </div>
+        <div class="ahp-foot">
+          <div class="ahp-progress"><div class="ahp-progress-bar" id="ahp-progress"></div></div>
+          <ol class="ahp-steps">
+            <li data-step="hub">Orquestrador</li>
+            <li data-step="po">PO</li>
+            <li data-step="arq">Arquiteto</li>
+            <li data-step="qa">QA</li>
+            <li data-step="mr">MR</li>
+          </ol>
         </div>
       </div>
 
@@ -356,6 +352,6 @@
     <span class="foot-pulse"><i></i> signal active</span>
   </footer>
 
-  <script src="script.agentic.js?v=20260316b"></script>
+  <script src="script.agentic.js?v=20261222c"></script>
 </body>
 </html>

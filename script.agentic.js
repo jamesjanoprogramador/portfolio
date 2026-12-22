@@ -166,8 +166,25 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   let idx = 0;
   let paused = false;
 
+  const links = document.querySelectorAll(".ahp-path[data-link]");
+  const steps = document.querySelectorAll(".ahp-steps li[data-step]");
+  const progress = document.getElementById("ahp-progress");
+  const status = document.getElementById("ahp-status");
+
   const activate = (key) => {
+    const pos = order.indexOf(key);
     nodes.forEach((n) => n.classList.toggle("is-active", n.dataset.agent === key));
+    links.forEach((l) => l.classList.toggle("is-active", l.dataset.link === key));
+    steps.forEach((s, i) => {
+      s.classList.toggle("done", i < pos);
+      s.classList.toggle("current", i === pos);
+    });
+    if (progress) progress.style.width = `${((pos + 1) / order.length) * 100}%`;
+    if (status) {
+      const last = pos === order.length - 1;
+      status.classList.toggle("ready", last);
+      status.lastChild.textContent = last ? "MR pronto" : "executando";
+    }
     if (messages[key]) eventText.textContent = messages[key];
   };
 

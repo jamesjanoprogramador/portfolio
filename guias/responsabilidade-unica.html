@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Responsabilidade Única: um motivo para mudar. Um handler por caso de uso na prática — James Jano." />
+  <meta property="og:title" content="Responsabilidade Única · James Jano" />
+  <meta property="og:description" content="Um caso de uso, um handler. Cada peça muda sozinha." />
+  <meta property="og:image" content="https://jamesjanoprogramador.github.io/portfolio/guias/og-srp.png" />
+  <title>Responsabilidade Única · James Jano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.agentic.glow.css?v=20261222c" />
+  <link rel="stylesheet" href="guia.css?v=1" />
+</head>
+<body>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <main class="guide">
+    <a class="back" href="../index.html">← portfolio</a>
+    <section class="g-panel">
+      <div class="g-bar">
+        <span class="g-win r"></span><span class="g-win y"></span><span class="g-win g"></span>
+        <em>srp.handler</em>
+        <span class="g-status"><i></i>solid · s</span>
+      </div>
+      <header class="g-head">
+        <p class="g-kicker">// SOLID · S · RESPONSABILIDADE ÚNICA</p>
+        <h1 class="g-title">UM MOTIVO <span class="g-cyan">PARA</span> <span class="g-purple">MUDAR</span></h1>
+        <p class="g-lede">Na prática: um caso de uso, um handler. Cada peça muda sozinha.</p>
+        <p class="g-hint">› clique em cada bloco para ver os detalhes</p>
+      </header>
+      <div class="g-list">
+        <article class="g-item open">
+          <button type="button" class="g-trigger" aria-expanded="true">
+            <span class="g-badge">01</span>
+            <span><span class="g-name">Um handler por caso de uso</span><span class="g-short">O handler só orquestra — regra fica no agregado.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Em vez de um serviço gigante que valida, grava, envia e-mail e audita, cada caso de uso vive em seu próprio handler enxuto.</p>
+            <pre class="g-code">// CancelarContratoHandler: só orquestra
+var r = await _repo.ObterPorIdAsync(id, ct);
+var cancelar = r.Value!.Cancelar(canceladoPorId);
+await _repo.AtualizarAsync(r.Value, ct);
+await _unitOfWork.SaveChangesAsync(ct);</pre>
+          </div></div></div>
+        </article>
+        <article class="g-item purp">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">02</span>
+            <span><span class="g-name">Pipeline desacoplado via Mediator</span><span class="g-short">Validação, log e execução separados.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>O Validator só valida a entrada. O aviso de e-mail/notificação reage ao evento, pós-commit.</p>
+            <pre class="g-code">Comando chega ao Mediator
+   ├── ValidationBehavior
+   └── LoggingBehavior
+            ↓
+     Handler orquestra
+            ↓
+    Agregado: Cancelar()</pre>
+          </div></div></div>
+        </article>
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">03</span>
+            <span><span class="g-name">Cada peça muda sozinha</span><span class="g-short">Mudou o e-mail? Só o event handler.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p><span class="g-tag-good">1.</span> Regra no agregado.</p>
+            <p><span class="g-tag-good">2.</span> Handler só orquestra.</p>
+            <p><span class="g-tag-good">3.</span> Escala com clareza mesmo em sistemas com mais de 200 handlers.</p>
+          </div></div></div>
+        </article>
+      </div>
+      <p class="g-foot"><strong>UMA CLASSE, UM MOTIVO.</strong> · DDD + Clean Architecture</p>
+    </section>
+    <p class="g-links"><a href="../index.html">← portfolio</a> · <a href="solid.html">SOLID completo</a> · <a href="idempotencia.html">Idempotência →</a></p>
+  </main>
+  <script src="../script.agentic.js?v=20261222c"></script>
+  <script src="guia.js?v=1"></script>
+</body>
+</html>

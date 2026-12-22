@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Docker Compose e Multi-Stage: rodou no Docker? Roda em qualquer lugar — James Jano." />
+  <meta property="og:title" content="Docker & Compose na Prática · James Jano" />
+  <meta property="og:description" content="A solução inteira com um comando: healthcheck, mem_limit, profiles e multi-stage." />
+  <meta property="og:image" content="https://jamesjanoprogramador.github.io/portfolio/guias/og-docker.png" />
+  <title>Docker &amp; Compose · James Jano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.agentic.glow.css?v=20261222c" />
+  <link rel="stylesheet" href="guia.css?v=1" />
+</head>
+<body>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <main class="guide">
+    <a class="back" href="../index.html">← portfolio</a>
+    <section class="g-panel">
+      <div class="g-bar">
+        <span class="g-win r"></span><span class="g-win y"></span><span class="g-win g"></span>
+        <em>docker-compose.yml</em>
+        <span class="g-status"><i></i>multi-stage</span>
+      </div>
+      <header class="g-head">
+        <p class="g-kicker">// DOCKER · COMPOSE · MULTI-STAGE</p>
+        <h1 class="g-title">RODA EM <span class="g-cyan">QUALQUER</span> <span class="g-purple">LUGAR</span></h1>
+        <p class="g-lede">Na prática: a solução inteira de pé com um comando, sem estourar memória.</p>
+        <p class="g-hint">› clique em cada bloco para ver os detalhes</p>
+      </header>
+      <div class="g-list">
+        <article class="g-item open">
+          <button type="button" class="g-trigger" aria-expanded="true">
+            <span class="g-badge">01</span>
+            <span><span class="g-name">Um Compose, tudo de pé</span><span class="g-short">Limite medido por container e IA sob demanda.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Serviços pesados (IA, WhatsApp, túnel) ficam em <code>profiles</code> para só subirem quando pedidos.</p>
+            <pre class="g-code">contractcore:
+  mem_limit: 512m
+  depends_on:
+    sqldata: { condition: service_healthy }
+ollama: { profiles: [ia], mem_limit: 8192m }</pre>
+          </div></div></div>
+        </article>
+        <article class="g-item purp">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">02</span>
+            <span><span class="g-name">Ordem de subida garantida</span><span class="g-short">APIs só sobem após healthcheck do banco e cache.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <pre class="g-code">         docker compose up
+         ↙               ↘
+   SQL + Redis      healthcheck ok
+         ↘               ↙
+            APIs + BFFs
+                 ↓
+               Portal</pre>
+          </div></div></div>
+        </article>
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">03</span>
+            <span><span class="g-name">Boas práticas de imagem</span><span class="g-short">Tudo de pé, nada estoura.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p><span class="g-tag-good">1.</span> Multi-stage: runtime enxuto sem SDK na imagem final.</p>
+            <p><span class="g-tag-good">2.</span> Restore em cache por camada para builds rápidos.</p>
+            <p><span class="g-tag-good">3.</span> <code>USER</code> sem privilégio — nunca rodar como <code>root</code>.</p>
+          </div></div></div>
+        </article>
+      </div>
+      <p class="g-foot"><strong>O MESMO AMBIENTE PARA TODOS.</strong></p>
+    </section>
+    <p class="g-links"><a href="../index.html">← portfolio</a> · <a href="ia-codigo-legado.html">← IA no Legado</a> · <a href="testes-integracao.html">Testes de Integração →</a></p>
+  </main>
+  <script src="../script.agentic.js?v=20261222c"></script>
+  <script src="guia.js?v=1"></script>
+</body>
+</html>

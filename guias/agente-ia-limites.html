@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Agente de IA com ferramentas: a IA pode tudo? Plugins de domínio, escopo e auditoria — James Jano." />
+  <meta property="og:title" content="Agente de IA com Limites · James Jano" />
+  <meta property="og:description" content="IA que consulta, não inventa. Plugins chamam as APIs reais com auditoria." />
+  <meta property="og:image" content="https://jamesjanoprogramador.github.io/portfolio/guias/og-agente-ia.png" />
+  <title>Agente de IA com Limites · James Jano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.agentic.glow.css?v=20261222c" />
+  <link rel="stylesheet" href="guia.css?v=1" />
+</head>
+<body>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <main class="guide">
+    <a class="back" href="../index.html">← portfolio</a>
+    <section class="g-panel">
+      <div class="g-bar">
+        <span class="g-win r"></span><span class="g-win y"></span><span class="g-win g"></span>
+        <em>agente-ia.plugins</em>
+        <span class="g-status"><i></i>governança</span>
+      </div>
+      <header class="g-head">
+        <p class="g-kicker">// IA · PLUGINS DE DOMÍNIO · AUDITORIA</p>
+        <h1 class="g-title">A IA PODE <span class="g-cyan">TU</span><span class="g-purple">DO?</span></h1>
+        <p class="g-lede">Na prática: LLM com plugins, escopo da organização e auditoria — IA que consulta, não inventa.</p>
+        <p class="g-hint">› clique em cada bloco para ver os detalhes</p>
+      </header>
+      <div class="g-list">
+        <article class="g-item open">
+          <button type="button" class="g-trigger" aria-expanded="true">
+            <span class="g-badge">01</span>
+            <span><span class="g-name">Agente com ferramentas</span><span class="g-short">Dado vem da API, não do modelo.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>A intenção aciona um plugin de domínio que consulta a API real, respeitando o escopo da organização presente no token.</p>
+            <pre class="g-code">// API do agente
+// intenção → plugin de domínio
+//   (ContratoPlugin → API)
+// LLM só no fallback conversacional
+// histórico: cache + auditoria</pre>
+          </div></div></div>
+        </article>
+        <article class="g-item purp">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">02</span>
+            <span><span class="g-name">Arquitetura com governança</span><span class="g-short">Modelo local como padrão e trilha auditada.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <pre class="g-code">          Chat
+           ↓
+     API do agente
+           ↓
+   LLM local / nuvem
+     ↙           ↘
+ContratoPlugin  Auditoria</pre>
+          </div></div></div>
+        </article>
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">03</span>
+            <span><span class="g-name">IA com limites é IA útil</span><span class="g-short">Segurança corporativa desde o desenho.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p><span class="g-tag-good">1.</span> Plugins chamam as APIs reais.</p>
+            <p><span class="g-tag-good">2.</span> Mesmo isolamento por organização do token.</p>
+            <p><span class="g-tag-good">3.</span> Conversa inteira auditada.</p>
+          </div></div></div>
+        </article>
+      </div>
+      <p class="g-foot"><strong>IA COM LIMITES É IA ÚTIL.</strong></p>
+    </section>
+    <p class="g-links"><a href="../index.html">← portfolio</a> · <a href="testes-integracao.html">← Testes</a> · <a href="solid.html">SOLID →</a></p>
+  </main>
+  <script src="../script.agentic.js?v=20261222c"></script>
+  <script src="guia.js?v=1"></script>
+</body>
+</html>

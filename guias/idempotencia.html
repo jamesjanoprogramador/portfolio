@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Idempotência com Redis e Idempotency-Key: reenviou? Não duplica — James Jano." />
+  <meta property="og:title" content="Idempotência na Prática · James Jano" />
+  <meta property="og:description" content="Reenviou? Não duplica. Do app offline até a API com trava SET NX no Redis." />
+  <meta property="og:image" content="https://jamesjanoprogramador.github.io/portfolio/guias/og-idempotencia.png" />
+  <title>Idempotência na Prática · James Jano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.agentic.glow.css?v=20261222c" />
+  <link rel="stylesheet" href="guia.css?v=1" />
+</head>
+<body>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <main class="guide">
+    <a class="back" href="../index.html">← portfolio</a>
+    <section class="g-panel">
+      <div class="g-bar">
+        <span class="g-win r"></span><span class="g-win y"></span><span class="g-win g"></span>
+        <em>idempotency.redis</em>
+        <span class="g-status"><i></i>set nx</span>
+      </div>
+      <header class="g-head">
+        <p class="g-kicker">// IDEMPOTÊNCIA · REDIS · ENDPOINT FILTER</p>
+        <h1 class="g-title">REENVIOU? <span class="g-cyan">NÃO</span> <span class="g-purple">DUPLICA</span></h1>
+        <p class="g-lede">Na prática: do app offline até a API, nenhuma operação duplicada.</p>
+        <p class="g-hint">› clique em cada bloco para ver os detalhes</p>
+      </header>
+      <div class="g-list">
+        <article class="g-item open">
+          <button type="button" class="g-trigger" aria-expanded="true">
+            <span class="g-badge">01</span>
+            <span><span class="g-name">Idempotency-Key por usuário</span><span class="g-short">Filtro nas rotas de escrita com trava no Redis.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>A chave nasce no cliente e é escopada por usuário antes de adquirir a trava distribuída.</p>
+            <pre class="g-code">// API de contratos: rotas de escrita
+.AddEndpointFilter&lt;IdempotencyEndpointFilter&gt;()
+// chave escopada por usuário
+var cacheKey = $"idem:{userId:N}:{chave}";
+await cache.TentarAdquirirTravaAsync(cacheKey, ...);</pre>
+          </div></div></div>
+        </article>
+        <article class="g-item purp">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">02</span>
+            <span><span class="g-name">Fluxo com Outbox, Polly e Redis</span><span class="g-short">Mesma chave em todas as tentativas.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Se a requisição chegar repetida, a API devolve a resposta guardada sem reexecutar o efeito colateral.</p>
+            <pre class="g-code">      App: Idempotency-Key
+      ↙                  ↘
+Outbox reenvia     Polly tenta de novo
+      ↘                  ↙
+     Trava SET NX no Redis
+               ↓
+       Executa uma vez só</pre>
+          </div></div></div>
+        </article>
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">03</span>
+            <span><span class="g-name">Regras de ouro</span><span class="g-short">Offline e Polly: retry sem medo.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p><span class="g-tag-good">1.</span> Chave nasce no cliente.</p>
+            <p><span class="g-tag-good">2.</span> Só resposta <code>2xx</code> é guardada no cache.</p>
+            <p><span class="g-tag-good">3.</span> Requisição ainda em processamento? Retorna <code>409 Conflict</code>.</p>
+          </div></div></div>
+        </article>
+      </div>
+      <p class="g-foot"><strong>REENVIAR NÃO É DUPLICAR.</strong> · Redis + Clean Architecture</p>
+    </section>
+    <p class="g-links"><a href="../index.html">← portfolio</a> · <a href="responsabilidade-unica.html">← SRP</a> · <a href="ia-codigo-legado.html">IA no Legado →</a></p>
+  </main>
+  <script src="../script.agentic.js?v=20261222c"></script>
+  <script src="guia.js?v=1"></script>
+</body>
+</html>

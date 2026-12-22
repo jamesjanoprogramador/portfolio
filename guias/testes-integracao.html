@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Testes de Integração: as peças se encaixam? API inteira em memória do HTTP ao banco — James Jano." />
+  <meta property="og:title" content="Testes de Integração · James Jano" />
+  <meta property="og:description" content="Não basta a peça: prove o encaixe. Rota, JWT, policy e handler testados juntos." />
+  <meta property="og:image" content="https://jamesjanoprogramador.github.io/portfolio/guias/og-testes.png" />
+  <title>Testes de Integração · James Jano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.agentic.glow.css?v=20261222c" />
+  <link rel="stylesheet" href="guia.css?v=1" />
+</head>
+<body>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <main class="guide">
+    <a class="back" href="../index.html">← portfolio</a>
+    <section class="g-panel">
+      <div class="g-bar">
+        <span class="g-win r"></span><span class="g-win y"></span><span class="g-win g"></span>
+        <em>integration-tests.http</em>
+        <span class="g-status"><i></i>in-memory</span>
+      </div>
+      <header class="g-head">
+        <p class="g-kicker">// TESTES DE INTEGRAÇÃO · HTTP · BANCO ISOLADO</p>
+        <h1 class="g-title">AS PEÇAS SE <span class="g-cyan">ENCA</span><span class="g-purple">IXAM?</span></h1>
+        <p class="g-lede">Na prática: a API inteira em memória, do HTTP ao banco, pegando erro de ligação ainda no PR.</p>
+        <p class="g-hint">› clique em cada bloco para ver os detalhes</p>
+      </header>
+      <div class="g-list">
+        <article class="g-item open">
+          <button type="button" class="g-trigger" aria-expanded="true">
+            <span class="g-badge">01</span>
+            <span><span class="g-name">A API inteira no teste</span><span class="g-short">Rota, JWT, policy e handler juntos, sem subir Docker.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p>Valida isolamento entre organizações, autenticação e autorização direto no contrato HTTP.</p>
+            <pre class="g-code">var org = await factory.SeedOrganizacaoAsync();
+var client = factory.CreateClient();
+client.DefaultRequestHeaders.Authorization = jwtOutraOrg;
+var resp = await client.GetAsync($"/api/contratos/{id}");
+resp.StatusCode.Should().Be(HttpStatusCode.NotFound);</pre>
+          </div></div></div>
+        </article>
+        <article class="g-item purp">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">02</span>
+            <span><span class="g-name">Pipeline real de ponta a ponta</span><span class="g-short">Entre o unitário e o E2E: rápido e fiel ao HTTP.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <pre class="g-code">      HttpClient do teste
+               ↓
+      Rota + JWT + policy
+               ↓
+      Mediator + handler
+       ↙               ↘
+Banco isolado     APIs simuladas</pre>
+          </div></div></div>
+        </article>
+        <article class="g-item">
+          <button type="button" class="g-trigger" aria-expanded="false">
+            <span class="g-badge">03</span>
+            <span><span class="g-name">O erro de ligação aparece no PR</span><span class="g-short">Sem surpresa em homologação ou produção.</span></span>
+            <span class="g-plus">+</span>
+          </button>
+          <div class="g-detail"><div class="g-detail-inner"><div class="g-detail-body">
+            <p><span class="g-tag-good">1.</span> Um banco isolado por factory.</p>
+            <p><span class="g-tag-good">2.</span> <code>401</code>, <code>403</code> e <code>404</code> testados no HTTP real.</p>
+            <p><span class="g-tag-good">3.</span> Workers fora do teste: sem depender de timing nem flakiness.</p>
+          </div></div></div>
+        </article>
+      </div>
+      <p class="g-foot"><strong>NÃO BASTA A PEÇA: PROVE O ENCAIXE.</strong></p>
+    </section>
+    <p class="g-links"><a href="../index.html">← portfolio</a> · <a href="docker-compose.html">← Docker Compose</a> · <a href="agente-ia-limites.html">Agente de IA →</a></p>
+  </main>
+  <script src="../script.agentic.js?v=20261222c"></script>
+  <script src="guia.js?v=1"></script>
+</body>
+</html>

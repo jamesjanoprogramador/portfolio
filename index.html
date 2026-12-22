@@ -75,9 +75,76 @@
         <span class="pill">v2026.AGENTIC</span>
       </div>
 
-      <figure class="hero-banner reveal">
-        <img src="assets/hero-capa-agentic.jpg" alt="Engenharia de Software & IA — Agentes de IA com Orquestrador — James Jano" width="1280" height="720" />
-      </figure>
+      <div class="agentic-hero-panel reveal" aria-label="Arquitetura de Engenharia de Software e IA com Orquestrador">
+        <div class="ahp-left">
+          <h2 class="ahp-title">
+            ENGENHARIA DE<br />
+            <span class="ahp-grad-cyan">SOFTWARE</span> <span class="ahp-amp">&amp;</span> <span class="ahp-grad-purple">IA</span>
+          </h2>
+          <p class="ahp-sub">Tech Leader · Senior Software Engineer · Agentes de IA com Orquestrador</p>
+          <div class="ahp-pills">
+            <span class="ahp-pill">Java</span>
+            <span class="ahp-pill">Spring Boot</span>
+            <span class="ahp-pill">AWS</span>
+            <span class="ahp-pill">Full Stack</span>
+            <span class="ahp-pill ahp-pill-purple">Agentes &amp; MCP</span>
+          </div>
+          <div class="ahp-event-bar" id="ahp-event">
+            <span class="ahp-dot"></span>
+            <span class="ahp-event-text">ORQUESTRADOR → roteando fluxo de engenharia…</span>
+          </div>
+        </div>
+
+        <div class="ahp-diagram">
+          <svg class="ahp-lines" viewBox="0 0 440 280" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+            <!-- Connection paths from center (220,140) to 4 nodes -->
+            <path id="p-po" class="ahp-path" d="M 220 140 L 145 140 L 110 72" stroke="#38bdf8" stroke-width="2" />
+            <path id="p-arq" class="ahp-path" d="M 220 140 L 145 140 L 110 208" stroke="#38bdf8" stroke-width="2" />
+            <path id="p-qa" class="ahp-path" d="M 220 140 L 295 140 L 330 72" stroke="#a855f7" stroke-width="2" />
+            <path id="p-mr" class="ahp-path" d="M 220 140 L 295 140 L 330 208" stroke="#a855f7" stroke-width="2" />
+            <!-- Animated traveling pulses -->
+            <circle r="4" fill="#38bdf8" class="ahp-pulse-dot">
+              <animateMotion dur="2.6s" repeatCount="indefinite" path="M 220 140 L 145 140 L 110 72" />
+            </circle>
+            <circle r="4" fill="#38bdf8" class="ahp-pulse-dot">
+              <animateMotion dur="3.0s" begin="0.6s" repeatCount="indefinite" path="M 220 140 L 145 140 L 110 208" />
+            </circle>
+            <circle r="4" fill="#c084fc" class="ahp-pulse-dot">
+              <animateMotion dur="2.8s" begin="1.2s" repeatCount="indefinite" path="M 220 140 L 295 140 L 330 72" />
+            </circle>
+            <circle r="4" fill="#c084fc" class="ahp-pulse-dot">
+              <animateMotion dur="3.2s" begin="1.8s" repeatCount="indefinite" path="M 220 140 L 295 140 L 330 208" />
+            </circle>
+          </svg>
+
+          <button type="button" class="ahp-node ahp-po" data-agent="po">
+            <strong>PO</strong>
+            <span>Agente de Produto</span>
+          </button>
+          <button type="button" class="ahp-node ahp-qa" data-agent="qa">
+            <strong>QA</strong>
+            <span>Agente de Qualidade</span>
+          </button>
+          <button type="button" class="ahp-node ahp-hub" data-agent="hub">
+            <strong>ORQUESTRADOR</strong>
+            <span>Hub Inteligente</span>
+          </button>
+          <button type="button" class="ahp-node ahp-arq" data-agent="arq">
+            <strong>ARQUITETO</strong>
+            <span>Agente de Arquitetura</span>
+          </button>
+          <button type="button" class="ahp-node ahp-mr" data-agent="mr">
+            <strong>MR</strong>
+            <span>Agente de Revisão</span>
+          </button>
+        </div>
+      </div>
 
       <p class="eyebrow">
         <span class="typed" id="typed-role"></span><span class="cursor">▌</span>

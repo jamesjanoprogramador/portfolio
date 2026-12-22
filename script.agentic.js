@@ -147,3 +147,48 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     io.observe(el);
   });
 })();
+
+/* interactive orchestrator hero diagram */
+(() => {
+  const nodes = document.querySelectorAll(".ahp-node[data-agent]");
+  const eventText = document.querySelector("#ahp-event .ahp-event-text");
+  if (!nodes.length || !eventText) return;
+
+  const messages = {
+    hub: "ORQUESTRADOR → coordenando 4 agentes com gates e aprovação humana",
+    po: "ORQUESTRADOR → PO: história INVEST + critérios de aceite validados",
+    arq: "ORQUESTRADOR → ARQUITETO: plano técnico, contratos e impacto multi-repo",
+    qa: "ORQUESTRADOR → QA: 14 testes automatizados · cobertura 87% ✓",
+    mr: "ORQUESTRADOR → MR: diff × card × checklist 12/12 · pronto para revisão",
+  };
+
+  const order = ["hub", "po", "arq", "qa", "mr"];
+  let idx = 0;
+  let paused = false;
+
+  const activate = (key) => {
+    nodes.forEach((n) => n.classList.toggle("is-active", n.dataset.agent === key));
+    if (messages[key]) eventText.textContent = messages[key];
+  };
+
+  nodes.forEach((node) => {
+    node.addEventListener("mouseenter", () => {
+      paused = true;
+      activate(node.dataset.agent);
+    });
+    node.addEventListener("click", () => {
+      paused = true;
+      activate(node.dataset.agent);
+    });
+    node.addEventListener("mouseleave", () => {
+      paused = false;
+    });
+  });
+
+  activate("hub");
+  setInterval(() => {
+    if (paused) return;
+    idx = (idx + 1) % order.length;
+    activate(order[idx]);
+  }, 2600);
+})();
